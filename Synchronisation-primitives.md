@@ -1,15 +1,59 @@
 # Mutex
 
-Mutex can be used from kernel code, using:
+Kernel interface:
 
 **Mutex should NOT be used from interrupt handler**
 
-* [kmutex_init](https://github.com/raphui/rnk/blob/master/kernel/kmutex.c#L12)
-* [kmutex_lock](https://github.com/raphui/rnk/blob/master/kernel/kmutex.c#L31)
-* [kmutex_unlock](https://github.com/raphui/rnk/blob/master/kernel/kmutex.c#L65)
+* int kmutex_init(struct mutex *mutex)
+* int kmutex_lock(struct mutex *mutex)
+* int kmutex_unlock(struct mutex *mutex)
 
-or from user application, using:
+User interface:
 
-* [pthread_mutex_init](https://github.com/raphui/rnk/blob/master/lib/pthread.c#L28)
-* [pthread_mutex_lock](https://github.com/raphui/rnk/blob/master/lib/pthread.c#L34)
-* [pthread_mutex_unlock](https://github.com/raphui/rnk/blob/master/lib/pthread.c#L40)
+* int pthread_mutex_init(pthread_mutex_t *mutex)
+* int pthread_mutex_lock(pthread_mutex_t *mutex)
+* int pthread_mutex_unlock(pthread_mutex_t *mutex)
+
+# Semaphore
+
+Kernel interface:
+* int ksem_init(struct semaphore *sem, int value)
+* int ksem_wait(struct semaphore *sem)
+* int ksem_post(struct semaphore *sem)
+
+User interface:
+
+* void sem_init(sem_t *sem, unsigned int value)
+* void sem_wait(sem_t *sem)
+* void sem_post(sem_t *sem)
+
+# Queue
+
+Kernel interface:
+
+* int kqueue_init(struct queue *queue, unsigned int size, unsigned int item_size)
+* int kqueue_clear(struct queue *queue)
+* int kqueue_destroy(struct queue *queue)
+* int kqueue_update(struct queue *queue, unsigned int size, unsigned int item_size)
+* int kqueue_post(struct queue *queue, void *item, unsigned int timeout)
+* int kqueue_receive(struct queue *queue, void *item, unsigned int timeout)
+
+User interface:
+
+* mqd_t mq_open(const char *name, int flags, ...)
+* int mq_close(mqd_t fd)
+* int mq_getattr(mqd_t fd, struct mq_attr *attr)
+* int mq_setattr(mqd_t fd, const struct mq_attr *attr, struct mq_attr *oldattr)
+* int mq_receive(mqd_t fd, char *msg, size_t msg_len, unsigned int msg_prio)
+* int mq_send(mqd_t fd, const char *msg, size_t msg_len, unsigned int msg_prio)
+
+# Wait queue
+
+Wait queue are a generic object used by mutex and semaphore to implement waiting mechanism
+
+Kernel interface:
+
+* int wait_queue_block_irqstate(struct wait_queue *wait, unsigned long *irqstate)
+* int wait_queue_block(struct wait_queue *wait)
+* int wait_queue_wake_irqstate(struct wait_queue *wait, unsigned long *irqstate)
+* int wait_queue_wake(struct wait_queue *wait)
