@@ -49,7 +49,7 @@ User interface:
 
 # Wait queue
 
-Wait queue are a generic object used by mutex and semaphore to implement waiting mechanism
+Wait queue are generic objects used by mutex and semaphore to implement waiting mechanism
 
 Kernel interface:
 
