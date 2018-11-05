@@ -4,9 +4,9 @@ Kernel interface:
 
 **Mutex should NOT be used from interrupt handler**
 
-* int kmutex_init(struct mutex *mutex)
-* int kmutex_lock(struct mutex *mutex)
-* int kmutex_unlock(struct mutex *mutex)
+* `int kmutex_init(struct mutex *mutex)`
+* _int kmutex_lock(struct mutex *mutex)_
+* `int kmutex_unlock(struct mutex *mutex)`
 
 User interface:
 
