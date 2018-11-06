@@ -1,3 +1,5 @@
+Kernel API interface is intended to be used in trusted code (drivers, filesystem implementation, etc.) whereas user interface is for user application which will be load at runtime.
+
 # Scheduler
 
 * `void schedule_yield(void)`
