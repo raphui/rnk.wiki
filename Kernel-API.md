@@ -1,3 +1,21 @@
+# Scheduler
+
+* `void schedule_yield(void)`
+    ask the scheduler to reschedule
+
+# Thread
+
+User interface:
+
+* `int pthread_create(pthread_t *thread, void (*start_routine)(void *), void *arg, unsigned int priority)`
+* `int pthread_join(pthread_t *thread, void **retval)`
+
+Kernel interface:
+
+* `struct thread *thread_create(void (*func)(void), void *arg, unsigned int priority)`
+* `struct thread *add_thread(void (*func)(void), void *arg, unsigned int priority, int privileged)`
+* `int thread_join(struct thread *t)`
+
 # Mutex
 
 Kernel interface:
