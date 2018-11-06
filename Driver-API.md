@@ -10,7 +10,7 @@ Drivers are accesses the same way as in Linux - using "/dev/xxx" entries and ope
 
 # Common entries
 
-* Spi entries: "/dev/spiX"
-* Usart entries: "/dev/usartX"
-* Flash entries: "/dev/mtdX"
-* i2c entries: "/dev/i2cX"
+* Spi entries: `/dev/spiX`
+* Usart entries: `/dev/usartX`
+* Flash entries: `/dev/mtdX`
+* i2c entries: `/dev/i2cX`
