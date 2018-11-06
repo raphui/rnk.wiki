@@ -1,7 +1,6 @@
 # Scheduler
 
 * `void schedule_yield(void)`
-* * ask the scheduler to reschedule
 
 # Thread
 
